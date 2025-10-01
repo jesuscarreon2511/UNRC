@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Violentómetro Jesús</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: linear-gradient(to right, #f0f2f5, #dfe6e9);
+      padding: 20px;
+    }
+    header, section, footer {
+      max-width: 900px;
+      margin: 20px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+    header:hover, section:hover, footer:hover {
+      transform: scale(1.01);
+    }
+    h1 {
+      font-size: 2.2em;
+      text-align: center;
+      color: #2c3e50;
+    }
+    h2 {
+      text-align: center;
+      color: #34495e;
+      border-bottom: 2px solid #ecf0f1;
+      padding-bottom: 10px;
+    }
+    .bar {
+      height: auto;
+      margin: 12px 0;
+      padding: 15px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: white;
+      font-size: 1.05em;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .bar:hover {
+      transform: translateX(5px);
+      opacity: 0.95;
+    }
+    .bar.active {
+      border: 2px solid #2c3e50;
+    }
+    .level1 { background: #f9ca24; }
+    .level2 { background: #f0932b; }
+    .level3 { background: #eb4d4b; }
+    .level4 { background: #b71540; }
+
+    .references ul {
+      list-style-type: square;
+      padding-left: 20px;
+    }
+    .references li {
+      margin-bottom: 8px;
+    }
+    .portada p {
+      margin: 6px 0;
+      font-size: 0.95em;
+    }
+    #info-box {
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 10px;
+      background: #dff9fb;
+      border-left: 6px solid #130f40;
+      font-size: 1.1em;
+      color: #2d3436;
+      display: none;
+      transition: all 0.3s ease-in-out;
+    }
+    footer p {
+      text-align: center;
+      font-size: 0.9em;
+      color: #636e72;
+    }
+    .quiz-section label {
+      display: block;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .quiz-section input[type="checkbox"] {
+      margin-right: 10px;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #ffeaa7;
+      border-left: 6px solid #e17055;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    .help-box {
+      margin-top: 20px;
+      background-color: #d1f2eb;
+      border-left: 6px solid #117a65;
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="portada">
+  <h1>Violentómetro Jesús</h1>
+  <p><strong>Alumno:</strong> Jesús Carreón Morales</p>
+  <p><strong>Matrícula:</strong> 25258103-2</p>
+  <p><strong>Correo electrónico:</strong> jesuscarrion127@gmail.com</p>
+  <p><strong>Grupo:</strong> DHLMV-130-LAD</p>
+  <p><strong>Licenciatura:</strong> Licenciatura en Mercadotecnia y Ventas</p>
+  <p><strong>Unidad Académica:</strong> A distancia</p>
+  <p><strong>Semestre:</strong> 1ero</p>
+  <p><strong>Modalidad:</strong> A Distancia-Híbrida</p>
+  <p><strong>Profesor:</strong> Martha Arguello Abarca</p>
+</header>
+
+<section>
+  <h2>Introducción</h2>
+  <p>Este violentómetro representa la <strong>violencia psicológica</strong>, una de las formas más normalizadas de agresión en relaciones afectivas. A través de frases, amenazas y manipulaciones, esta violencia puede ir escalando hasta causar daños emocionales severos. El objetivo de este instrumento es <strong>visualizar la progresión de este tipo de violencia</strong> para promover su identificación temprana y prevención.</p>
+</section>
+
+<section>
+  <h2>Violentómetro de la violencia psicológica</h2>
+  <div class="bar level1" onclick="mostrarInfo('Bromas hirientes y críticas constantes pueden parecer inofensivas, pero deterioran la autoestima de la persona.')">Bromas hirientes / Críticas constantes</div>
+  <div class="bar level1" onclick="mostrarInfo('Ignorar y desvalorizar opiniones hace que la víctima sienta que su voz no vale.')">Ignorar / Desvalorizar opiniones</div>
+  <div class="bar level2" onclick="mostrarInfo('Controlar amistades y celos excesivos son formas de manipulación emocional.')">Controlar amistades / Celos excesivos</div>
+  <div class="bar level2" onclick="mostrarInfo('Los chantajes emocionales y la manipulación limitan la libertad de decisión de la víctima.')">Chantajes emocionales / Manipulación</div>
+  <div class="bar level3" onclick="mostrarInfo('El aislamiento y las amenazas verbales generan dependencia y miedo.')">Aislamiento / Amenazas verbales</div>
+  <div class="bar level3" onclick="mostrarInfo('Los insultos y gritos constantes destruyen la estabilidad emocional.')">Insultos / Gritos constantes</div>
+  <div class="bar level4" onclick="mostrarInfo('Atemorizar con suicidio o culpar de todo son formas extremas de abuso emocional.')">Atemorizar con suicidio / Culpar de todo</div>
+  <div class="bar level4" onclick="mostrarInfo('Amenazar con muerte o daño físico requiere atención inmediata y denuncia.')">Amenazas de muerte o daño físico</div>
+  <div id="info-box"></div>
+</section>
+
+<section class="quiz-section">
+  <h2>¿Vives violencia psicológica? Haz esta prueba</h2>
+  <form id="quizForm">
+    <label><input type="checkbox" name="violencia" value="1">¿Te critica constantemente, aunque sea "en broma"?</label>
+    <label><input type="checkbox" name="violencia" value="1">¿Te hace sentir que no vales o que exageras tus emociones?</label>
+    <label><input type="checkbox" name="violencia" value="1">¿Controla con quién hablas o a dónde vas?</label>
+    <label><input type="checkbox" name="violencia" value="1">¿Te chantajea emocionalmente o se victimiza para manipularte?</label>
+    <label><input type="checkbox" name="violencia" value="1">¿Te grita o insulta cuando algo no le parece?</label>
+    <label><input type="checkbox" name="violencia" value="1">¿Amenaza con hacerse daño o hacerte daño?</label>
+    <button type="button" onclick="calcularResultado()">Calcular resultado</button>
+  </form>
+  <div id="result"></div>
+</section>
+
+<section class="help-box">
+  <h2>¿Necesitas ayuda?</h2>
+  <p>Si has identificado que estás viviendo violencia psicológica, recuerda que no estás sola ni solo. Puedes pedir ayuda de forma segura. Estas son algunas opciones disponibles en México:</p>
+  <ul>
+    <li><strong>Línea de la Vida (SALUD):</strong> 800 911 2000 (24/7)</li>
+    <li><strong>Línea Mujeres CDMX:</strong> 5658 1111</li>
+    <li><strong>Orientación vía Chat:</strong> www.gob.mx/inmujeres</li>
+    <li><strong>Fiscalía Especializada en Delitos de Género:</strong> www.fgr.org.mx</li>
+  </ul>
+</section>
+
+<section class="references">
+  <h2>Referencias</h2>
+  <ul>
+    <li>Instituto Politécnico Nacional (IPN). (2023). <em>Violentómetro</em>. https://www.ipn.mx</li>
+    <li>ONU Mujeres. (2022). <em>Violencia psicológica contra las mujeres</em>. https://www.unwomen.org</li>
+    <li>INEGI. (2022). <em>Encuesta Nacional sobre la Dinámica de las Relaciones en los Hogares (ENDIREH)</em>. https://www.inegi.org.mx</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Este documento fue creado como parte de la actividad del módulo 3: El género en el sistema desigual.</p>
+</footer>
+
+<script>
+  function mostrarInfo(texto) {
+    const infoBox = document.getElementById('info-box');
+    infoBox.innerText = texto;
+    infoBox.style.display = 'block';
+  }
+
+  function calcularResultado() {
+    const checks = document.querySelectorAll('input[name="violencia"]:checked');
+    const result = document.getElementById('result');
+    if (checks.length === 0) {
+      result.innerText = "No marcaste ninguna opción. Si alguna vez sientes incomodidad, revisa las señales nuevamente.";
+    } else if (checks.length <= 2) {
+      result.innerText = "Atención: Hay señales tempranas de violencia psicológica. Habla con alguien de confianza.";
+    } else if (checks.length <= 4) {
+      result.innerText = "Precaución: Estás en una relación con varios indicadores de violencia psicológica. Busca orientación profesional.";
+    } else {
+      result.innerText = "¡Alerta! Estás en una situación de alto riesgo. Busca ayuda inmediatamente en los recursos disponibles.";
+    }
+  }
+</script>
+
+</body>
+</html>
